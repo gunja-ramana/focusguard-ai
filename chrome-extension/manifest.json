@@ -1,0 +1,29 @@
+{
+ "manifest_version":3,
+
+ "name":"FocusGuard AI",
+
+ "version":"1.0",
+
+ "description":
+ "AI powered distraction blocker and productivity assistant",
+
+ "permissions":[
+ "storage",
+ "notifications",
+ "tabs",
+ "alarms"
+ ],
+
+ "host_permissions":[
+ "<all_urls>"
+ ],
+
+ "background":{
+ "service_worker":"background.js"
+ },
+
+ "action":{
+ "default_popup":"index.html"
+ }
+}

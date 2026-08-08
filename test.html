@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FocusGuard AI Test</title>
+</head>
+<body>
+  <h2>🧠 FocusGuard AI Test</h2>
+
+  <input id="focus" placeholder="Focus Minutes"><br><br>
+  <input id="distractions" placeholder="Distractions"><br><br>
+  <input id="time" placeholder="Hour (0-23)"><br><br>
+  <input id="website" placeholder="Website (0 or 1)"><br><br>
+
+  <button onclick="predict()">Predict</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    async function predict() {
+      const response = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          focus_minutes: Number(document.getElementById("focus").value),
+          distractions: Number(document.getElementById("distractions").value),
+          time: Number(document.getElementById("time").value),
+          website: Number(document.getElementById("website").value)
+        })
+      });
+
+      const data = await response.json();
+
+      document.getElementById("result").innerText =
+        data.prediction + " | " + data.recommendation;
+    }
+  </script>
+</body>
+</html>
