@@ -4,13 +4,12 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore"; // ✅ ADD THIS
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAJI6YKJBBtOAfatmEklaCECiOFQsKLJ0w",
-  authDomain: "focusguard-ai-823fe.firebaseapp.com",
-  projectId: "focusguard-ai-823fe",
-  storageBucket: "focusguard-ai-823fe.firebasestorage.app",
-  messagingSenderId: "515666834291",
-  appId: "1:515666834291:web:8140d4895ecd2431048b06",
-  measurementId: "G-14H7GPP8QV"
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
